@@ -2,222 +2,158 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#090d18">
-  <meta name="description" content="Manish Patil — Senior Software Engineer building production AI systems, small language models, intelligent agents, and distributed platforms.">
-  <meta property="og:title" content="Manish Patil | Senior Software Engineer · AI Systems">
-  <meta property="og:description" content="Production AI, SLM training, entity resolution, agent infrastructure, and distributed systems.">
-  <title>Manish Patil — Senior Software Engineer | AI Systems</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090719">
+  <meta name="description" content="Manish Patil — Senior Software Engineer specializing in AI infrastructure, SLM/LLM engineering, AI agents, and distributed systems.">
+  <title>Manish Patil | Senior Software Engineer · AI Systems</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg:#090d18; --panel:#101827; --panel2:#121e30; --text:#edf3ff;
-      --muted:#9aa9c0; --line:rgba(177,199,235,.14); --cyan:#69e4d0;
-      --blue:#7ca8ff; --purple:#b69cff; --max:1160px;
-      --sans:"Manrope",system-ui,sans-serif; --mono:"DM Mono",monospace;
+      --bg:#090719; --surface:#141027; --surface2:#1b1430; --text:#fff5fb;
+      --muted:#c7b8d0; --pink:#ff4ca4; --cyan:#45eaff; --purple:#a66bff;
+      --line:rgba(255,132,203,.2); --max:1160px;
     }
     *{box-sizing:border-box;margin:0;padding:0}
-    html{scroll-behavior:smooth;scroll-padding-top:90px}
-    body{font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.65;overflow-x:hidden}
-    body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:
-      radial-gradient(ellipse at 15% 5%,rgba(58,111,190,.17),transparent 36%),
-      radial-gradient(ellipse at 85% 24%,rgba(116,82,173,.13),transparent 32%),
-      linear-gradient(180deg,#090d18 0%,#0a1020 55%,#090d18 100%)}
+    html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--text);line-height:1.7}
     a{color:inherit;text-decoration:none}
-    .wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
-    .mono{font-family:var(--mono);letter-spacing:.04em}
-    .eyebrow{font:500 .72rem var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--cyan)}
-    .nav{position:fixed;inset:0 0 auto;z-index:20;background:rgba(9,13,24,.82);backdrop-filter:blur(18px);border-bottom:1px solid var(--line)}
-    .nav-inner{height:76px;display:flex;align-items:center;justify-content:space-between}
-    .brand{font-weight:800;letter-spacing:-.04em;font-size:1.05rem}
-    .brand span{color:var(--cyan)}
-    .nav-links{display:flex;align-items:center;gap:27px;color:var(--muted);font: .72rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
+    .wrap{width:min(var(--max),calc(100% - 42px));margin:auto}
+    .mono,.eyebrow,.date,.tag{font-family:"DM Mono",monospace}
+    .nav{position:sticky;top:0;z-index:20;background:rgba(9,7,25,.92);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+    .nav-inner{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+    .brand{font-weight:800;letter-spacing:.06em;color:#ff78bd}
+    .nav-links{display:flex;align-items:center;gap:25px;font: .68rem "DM Mono",monospace;letter-spacing:.08em;text-transform:uppercase;color:#d8c9df}
     .nav-links a:hover{color:var(--cyan)}
-    .nav-cta{border:1px solid rgba(105,228,208,.4);padding:10px 15px;border-radius:8px;color:var(--cyan)!important}
-    .hero{padding:158px 0 94px;position:relative}
-    .hero-grid{display:grid;grid-template-columns:1.45fr .75fr;gap:70px;align-items:center}
-    .status{display:inline-flex;align-items:center;gap:10px;padding:8px 13px;border:1px solid rgba(105,228,208,.24);background:rgba(105,228,208,.06);border-radius:99px;color:#a8f5e7;font: .68rem var(--mono);letter-spacing:.08em;margin-bottom:30px}
-    .pulse{width:7px;height:7px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(105,228,208,.12)}
-    h1{font-size:clamp(3.5rem,7.7vw,6.8rem);line-height:.99;letter-spacing:-.075em;font-weight:800;margin-bottom:24px}
-    h1 .gradient{background:linear-gradient(105deg,#eaf4ff 4%,#83e9d9 48%,#9bb5ff 92%);-webkit-background-clip:text;background-clip:text;color:transparent}
-    .hero-role{font-size:clamp(1.05rem,2vw,1.35rem);font-weight:600;color:#c8d5e9;margin-bottom:18px}
-    .hero-copy{max-width:680px;color:var(--muted);font-size:1rem;line-height:1.9}
-    .actions{display:flex;flex-wrap:wrap;gap:13px;margin-top:34px}
-    .btn{display:inline-flex;align-items:center;gap:10px;padding:13px 19px;border-radius:9px;font-size:.84rem;font-weight:800;transition:.2s;border:1px solid var(--line)}
-    .btn-primary{background:var(--cyan);color:#07131a;border-color:var(--cyan)}
-    .btn-secondary{background:rgba(255,255,255,.025);color:var(--text)}
-    .btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(0,0,0,.25)}
-    .hero-card{padding:26px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(145deg,rgba(22,37,59,.92),rgba(14,22,38,.85));box-shadow:0 24px 80px rgba(0,0,0,.25);position:relative;overflow:hidden}
-    .hero-card:after{content:"";position:absolute;width:180px;height:180px;right:-85px;top:-85px;border-radius:50%;background:rgba(105,228,208,.12);filter:blur(2px)}
-    .card-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:22px}
-    .card-top span:first-child{font: .68rem var(--mono);color:var(--muted);letter-spacing:.12em;text-transform:uppercase}
-    .live{font: .62rem var(--mono);color:var(--cyan)}
-    .metric{padding:17px 0;border-top:1px solid var(--line)}
-    .metric strong{display:block;font-size:2.1rem;line-height:1.2;letter-spacing:-.06em}
-    .metric small{color:var(--muted);font: .68rem var(--mono);text-transform:uppercase;letter-spacing:.08em}
-    .metric p{font-size:.78rem;color:#c2cee0;margin-top:5px}
-    .tech-strip{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;background:rgba(255,255,255,.018)}
-    .tech-list{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;color:#aebdd2;font: .7rem var(--mono);letter-spacing:.08em;text-transform:uppercase}
-    section{padding:92px 0}
-    .section-head{display:flex;align-items:end;justify-content:space-between;gap:30px;margin-bottom:38px}
-    h2{font-size:clamp(2rem,4vw,3.15rem);line-height:1.08;letter-spacing:-.06em;margin-top:12px}
-    .section-note{max-width:390px;color:var(--muted);font-size:.86rem}
-    .feature-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:17px}
-    .feature{background:linear-gradient(145deg,rgba(20,32,52,.96),rgba(14,22,37,.96));border:1px solid var(--line);border-radius:16px;padding:27px;position:relative;overflow:hidden;transition:.25s}
-    .feature:hover{transform:translateY(-4px);border-color:rgba(105,228,208,.38)}
-    .feature.wide{grid-column:span 2}
-    .feature-number{font: .68rem var(--mono);color:var(--cyan);letter-spacing:.12em}
-    .feature h3{font-size:1.35rem;letter-spacing:-.04em;margin:13px 0 10px}
-    .feature p{color:var(--muted);font-size:.88rem;line-height:1.85;max-width:850px}
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:19px}
-    .tag{font: .64rem var(--mono);color:#b9c8df;border:1px solid var(--line);padding:6px 9px;border-radius:6px;background:rgba(255,255,255,.025)}
-    .feature-mark{position:absolute;right:25px;top:24px;font-size:1.4rem;color:rgba(105,228,208,.55)}
-    .timeline{border-left:1px solid rgba(124,168,255,.28);margin-left:8px;padding-left:30px}
-    .job{position:relative;padding:0 0 37px}
+    .nav-cta{border:1px solid var(--cyan);color:var(--cyan)!important;border-radius:6px;padding:9px 13px}
+    .hero-image{width:100%;line-height:0;background:#100b25;overflow:hidden}
+    .hero-image img{display:block;width:100%;height:auto;object-fit:contain}
+    section{padding:86px 0}
+    .intro{padding:70px 0 54px;background:
+      radial-gradient(ellipse at 15% 10%,rgba(255,55,151,.12),transparent 38%),
+      radial-gradient(ellipse at 85% 30%,rgba(69,234,255,.08),transparent 32%)}
+    .eyebrow{font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;color:var(--cyan)}
+    h1,h2{letter-spacing:-.055em;line-height:1.08}
+    h1{font-size:clamp(2rem,4vw,3.5rem);margin:12px 0 18px}
+    h2{font-size:clamp(2rem,4vw,3.1rem);margin-top:10px}
+    .intro-copy{max-width:820px;color:var(--muted);font-size:1rem}
+    .intro-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:25px}
+    .btn{display:inline-flex;align-items:center;gap:9px;padding:12px 17px;border-radius:5px;font-size:.76rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;border:1px solid var(--line)}
+    .btn-primary{background:linear-gradient(110deg,#ff4ca4,#a66bff);border:0;color:white;box-shadow:0 8px 25px rgba(255,76,164,.2)}
+    .btn-secondary{color:var(--cyan);border-color:rgba(69,234,255,.45);background:rgba(69,234,255,.04)}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:28px;margin-bottom:34px}
+    .section-note{max-width:440px;color:var(--muted);font-size:.86rem}
+    .highlights{display:grid;grid-template-columns:repeat(4,1fr);gap:13px;margin-top:36px}
+    .highlight{border:1px solid var(--line);border-radius:10px;padding:19px;background:linear-gradient(145deg,rgba(31,19,54,.9),rgba(15,12,34,.9))}
+    .highlight strong{display:block;font-size:1.18rem;color:#fff;margin-bottom:5px}
+    .highlight span{font: .64rem "DM Mono",monospace;text-transform:uppercase;letter-spacing:.07em;color:#d6bdd8}
+    .experience{background:linear-gradient(180deg,#0d0a20,#100b25)}
+    .timeline{border-left:1px solid rgba(255,76,164,.35);margin-left:8px;padding-left:29px}
+    .job{position:relative;padding:0 0 38px}
     .job:last-child{padding-bottom:0}
-    .job:before{content:"";position:absolute;left:-36px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--cyan);box-shadow:0 0 0 5px rgba(105,228,208,.1)}
-    .job-head{display:flex;justify-content:space-between;gap:20px;align-items:start;margin-bottom:10px}
-    .job h3{font-size:1.2rem;letter-spacing:-.03em}
+    .job:before{content:"";position:absolute;left:-35px;top:8px;width:11px;height:11px;border-radius:50%;background:var(--pink);box-shadow:0 0 0 5px rgba(255,76,164,.12),0 0 18px rgba(255,76,164,.5)}
+    .job-head{display:flex;justify-content:space-between;align-items:start;gap:20px;margin-bottom:11px}
+    .job h3{font-size:1.2rem;letter-spacing:-.025em}
     .company{color:var(--cyan);font-weight:700;font-size:.9rem;margin-top:3px}
-    .date{font: .68rem var(--mono);color:var(--muted);white-space:nowrap;padding-top:5px}
-    .job ul{padding-left:18px;color:var(--muted);font-size:.86rem;line-height:1.85}
-    .job li{padding:3px 0 3px 4px}
-    .job li::marker{color:var(--cyan)}
-    .job strong{color:#dce7f7;font-weight:700}
-    .skills-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
-    .skill-card{padding:22px;border:1px solid var(--line);border-radius:13px;background:rgba(16,24,39,.75)}
-    .skill-card h3{font-size:.91rem;margin-bottom:13px}
-    .skill-card p{font-size:.8rem;line-height:1.9;color:var(--muted)}
-    .education{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-    .edu{padding:21px;border:1px solid var(--line);border-radius:12px;background:rgba(16,24,39,.65)}
-    .edu h3{font-size:.95rem}
-    .edu p{color:var(--muted);font-size:.8rem;margin-top:5px}
-    .contact{padding:66px 0 78px;background:linear-gradient(120deg,rgba(105,228,208,.08),rgba(124,168,255,.07));border-top:1px solid var(--line)}
-    .contact-inner{display:flex;justify-content:space-between;align-items:center;gap:35px}
-    .contact h2{max-width:650px}
-    .contact p{color:var(--muted);margin-top:13px;font-size:.9rem}
-    .contact-links{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
-    footer{padding:23px 0;color:#7889a2;font: .66rem var(--mono);border-top:1px solid var(--line)}
-    footer .wrap{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-    .reveal{opacity:0;transform:translateY(18px);transition:opacity .65s ease,transform .65s ease}
+    .date{font-size:.68rem;color:#c7a9c9;white-space:nowrap;padding-top:5px}
+    .job ul{padding-left:19px;color:var(--muted);font-size:.86rem;line-height:1.9}
+    .job li{padding:3px 0 3px 3px}
+    .job li::marker{color:var(--pink)}
+    .job strong{color:#fff0f8}
+    .projects{background:
+      radial-gradient(ellipse at 80% 10%,rgba(166,107,255,.11),transparent 35%),#0b081b}
+    .project-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+    .project{padding:25px;border:1px solid var(--line);border-radius:10px;background:linear-gradient(145deg,rgba(30,19,52,.9),rgba(15,12,32,.95))}
+    .project-index{font: .68rem "DM Mono",monospace;color:var(--cyan);letter-spacing:.12em}
+    .project h3{font-size:1.13rem;margin:10px 0}
+    .project p{font-size:.84rem;color:var(--muted)}
+    .tags{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px}
+    .tag{font-size:.62rem;color:#f4c4df;border:1px solid rgba(255,132,203,.22);padding:5px 8px;border-radius:4px}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:13px}
+    .skill{padding:20px;border:1px solid var(--line);border-radius:9px;background:rgba(25,17,45,.8)}
+    .skill h3{font-size:.9rem;margin-bottom:9px;color:#fff}
+    .skill p{font-size:.78rem;color:var(--muted);line-height:1.9}
+    .education{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+    .edu{padding:21px;border:1px solid var(--line);border-radius:9px;background:rgba(25,17,45,.8)}
+    .edu h3{font-size:.94rem}.edu p{font-size:.8rem;color:var(--muted);margin-top:6px}
+    .contact{background:linear-gradient(110deg,rgba(255,76,164,.12),rgba(69,234,255,.06));border-top:1px solid var(--line)}
+    .contact p{color:var(--muted);margin-top:12px}
+    footer{padding:22px 0;border-top:1px solid var(--line);color:#9c87a8;font: .65rem "DM Mono",monospace}
+    footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+    .reveal{opacity:0;transform:translateY(16px);transition:.6s ease}
     .reveal.visible{opacity:1;transform:none}
     @media(max-width:850px){
-      .hero-grid{grid-template-columns:1fr;gap:36px}.hero-card{max-width:520px}
-      .nav-links{gap:14px}.nav-links a:not(.nav-cta){display:none}
-      .skills-grid{grid-template-columns:repeat(2,1fr)}
-      .section-head{display:block}.section-note{margin-top:14px}
+      .nav-links{gap:12px}.nav-links a:not(.nav-cta){display:none}
+      .highlights{grid-template-columns:repeat(2,1fr)}
+      .skills{grid-template-columns:repeat(2,1fr)}
+      .section-head{display:block}.section-note{margin-top:12px}
     }
     @media(max-width:600px){
-      .wrap{width:min(100% - 34px,var(--max))}
-      .nav-inner{height:66px}.hero{padding:125px 0 65px}
-      h1{font-size:clamp(3.3rem,16vw,5.3rem)}
-      section{padding:68px 0}
-      .feature-grid,.skills-grid,.education{grid-template-columns:1fr}
-      .feature.wide{grid-column:auto}
-      .job-head{display:block}.date{display:block;margin-top:5px}
-      .contact-inner{display:block}.contact-inner>.btn{margin-top:25px}
-      .tech-list{justify-content:flex-start;gap:12px 22px}
+      .wrap{width:calc(100% - 32px)}
+      .nav-inner{height:60px}
+      section{padding:64px 0}
+      .hero-image img{width:100%;height:auto}
+      .project-grid,.skills,.education{grid-template-columns:1fr}
+      .job-head{display:block}.date{display:block;margin-top:4px}
+      .highlights{gap:9px}.highlight{padding:14px}.highlight strong{font-size:1rem}
     }
-    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.reveal{opacity:1;transform:none;transition:none}}
   </style>
 </head>
 <body>
   <header class="nav">
     <div class="wrap nav-inner">
-      <a class="brand" href="#top">MANISH<span>.</span></a>
+      <a class="brand" href="#home">MANISH PATIL</a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#work">AI work</a><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#education">Education</a>
-        <a class="nav-cta" href="mailto:manish4487@gmail.com">Let's talk ↗</a>
+        <a href="#experience">Experience</a><a href="#projects">AI work</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#contact" class="nav-cta">Let's connect ↗</a>
       </nav>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="wrap hero-grid">
-        <div>
-          <div class="status"><span class="pulse"></span> SENIOR SOFTWARE ENGINEER · AI SYSTEMS</div>
-          <h1>Manish<br><span class="gradient">Patil.</span></h1>
-          <p class="hero-role">I build AI systems that move from research to production.</p>
-          <p class="hero-copy">Senior Software Engineer with 10+ years of experience building distributed systems, cloud-native platforms, and production AI infrastructure. Currently focused on small language model training, LLM-based entity resolution, AI agent infrastructure, and reliable model pipelines.</p>
-          <div class="actions">
-            <a class="btn btn-primary" href="mailto:manish4487@gmail.com">Contact me <span>↗</span></a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/manish4487/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="btn btn-secondary" href="https://github.com/manish4487" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
-        </div>
-        <aside class="hero-card" aria-label="Career highlights">
-          <div class="card-top"><span>Engineering snapshot</span><span class="live">● BUILDING</span></div>
-          <div class="metric"><strong>10+</strong><small>Years engineering experience</small><p>Distributed systems · Cloud · AI</p></div>
-          <div class="metric"><strong>Laya</strong><small>Domain-specific SLM</small><p>Trained for intelligent product entity resolution</p></div>
-          <div class="metric"><strong>210M+</strong><small>Monthly requests</small><p>Large-scale platform engineering experience</p></div>
-        </aside>
-      </div>
-    </section>
-
-    <div class="tech-strip">
-      <div class="wrap tech-list">
-        <span>SLM / LLM</span><span>Entity resolution</span><span>AI agents</span><span>MCP</span><span>Python</span><span>Java</span><span>AWS · OCI</span><span>Kubernetes</span>
-      </div>
+  <main id="home">
+    <!-- The supplied artwork is deliberately displayed as a complete image, without HTML overlays. -->
+    <div class="hero-image">
+      <img src="manish-vice-city-hero.webp" alt="Manish Patil in a neon Vice City-inspired scene with a purple sports car, helicopter, palm trees, and sunset skyline">
     </div>
 
-    <section id="work">
-      <div class="wrap">
-        <div class="section-head reveal">
-          <div><div class="eyebrow">01 / Selected AI engineering</div><h2>From model training<br>to agent intelligence.</h2></div>
-          <p class="section-note">The work I’m most excited about sits at the intersection of model quality, useful context, and dependable production systems.</p>
+    <section class="intro">
+      <div class="wrap reveal">
+        <div class="eyebrow">Senior Software Engineer · AI Systems</div>
+        <h1>Building AI systems that move from research to production.</h1>
+        <p class="intro-copy">Senior Software Engineer with 10+ years of experience building distributed systems, cloud-native platforms, and production AI infrastructure. Focused on small language model training, LLM-based entity resolution, AI agent infrastructure, and dependable model pipelines.</p>
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="#experience">Explore experience ↓</a>
+          <a class="btn btn-secondary" href="mailto:manish4487@gmail.com">Contact me ↗</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/manish4487/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/manish4487" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
-        <div class="feature-grid">
-          <article class="feature wide reveal">
-            <span class="feature-number">01 — SMALL LANGUAGE MODELS</span><span class="feature-mark">✳</span>
-            <h3>Laya · Domain-specific SLM for entity resolution</h3>
-            <p>Built and trained Laya on curated entity-resolution datasets to identify and match product entities across systems. Established an evaluation approach using OpenAI ChatGPT and Claude Opus 4.8 as LLM judges to assess matching predictions, compare model behavior, and guide model-quality improvements.</p>
-            <div class="tags"><span class="tag">SLM training</span><span class="tag">Entity matching</span><span class="tag">LLM-as-a-Judge</span><span class="tag">Model evaluation</span><span class="tag">QuickBooks</span></div>
-          </article>
-          <article class="feature reveal">
-            <span class="feature-number">02 — AI AGENT INFRASTRUCTURE</span><span class="feature-mark">↗</span>
-            <h3>AI Agent Hydration Engine</h3>
-            <p>Designed and deployed MCP tools and skills connecting Intuit’s Agent Intelligence Platform with the Operational Graph. Enabled agent workflows to retrieve relevant entity context while reducing redundant downstream graph calls and improving response efficiency.</p>
-            <div class="tags"><span class="tag">MCP tools & skills</span><span class="tag">Operational Graph</span><span class="tag">Agent context</span><span class="tag">Microservices</span></div>
-          </article>
-          <article class="feature reveal">
-            <span class="feature-number">03 — MODEL OBSERVABILITY</span><span class="feature-mark">◎</span>
-            <h3>Evaluation & model comparison</h3>
-            <p>Created model-evaluation dashboards tracking F1 scores across OpenAI Decisions API, Claude Opus, OpenJev, and Laya to make model quality, trade-offs, and cost/performance comparisons visible.</p>
-            <div class="tags"><span class="tag">F1 score</span><span class="tag">Evaluation dashboards</span><span class="tag">Quality metrics</span></div>
-          </article>
-          <article class="feature reveal">
-            <span class="feature-number">04 — PRODUCTION RELIABILITY</span><span class="feature-mark">⌁</span>
-            <h3>Training pipeline resilience</h3>
-            <p>Automated monitoring, failure detection, and alerting to eliminate silent training failures. Diagnosed long-running jobs—including 19-hour hangs caused by blocking native calls—and redesigned asynchronous execution with daemon worker threads for reliable timeout and failure handling.</p>
-            <div class="tags"><span class="tag">96% fewer operational errors</span><span class="tag">Async execution</span><span class="tag">Zero downtime</span></div>
-          </article>
-          <article class="feature reveal">
-            <span class="feature-number">05 — RESPONSIBLE AI</span><span class="feature-mark">◇</span>
-            <h3>AI search guardrails</h3>
-            <p>Implemented centralized, attribute-level sensitivity classification to help protect personally identifiable information as data is accessed by AI-powered agents and search experiences.</p>
-            <div class="tags"><span class="tag">PII protection</span><span class="tag">AI safety</span><span class="tag">Data governance</span></div>
-          </article>
+        <div class="highlights">
+          <div class="highlight"><strong>Laya SLM</strong><span>Entity resolution model</span></div>
+          <div class="highlight"><strong>AI Agent Hydration</strong><span>MCP tools & skills</span></div>
+          <div class="highlight"><strong>210M+</strong><span>Monthly platform requests</span></div>
+          <div class="highlight"><strong>10+ Years</strong><span>Software engineering</span></div>
         </div>
       </div>
     </section>
 
-    <section id="experience">
+    <section class="experience" id="experience">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="eyebrow">02 / Career history</div><h2>Engineering at scale.</h2></div>
-          <p class="section-note">A decade of building and operating software across AI, cloud infrastructure, enterprise platforms, and high-throughput services.</p>
+          <div><div class="eyebrow">01 / Career journey</div><h2>Experience</h2></div>
+          <p class="section-note">Building reliable products and platforms across AI, cloud infrastructure, enterprise software, and high-scale distributed systems.</p>
         </div>
         <div class="timeline">
           <article class="job reveal">
             <div class="job-head"><div><h3>Software Engineer</h3><div class="company">Intuit</div></div><span class="date">JUN 2026 — PRESENT</span></div>
             <ul>
-              <li>Built and trained <strong>Laya</strong>, a domain-specific small language model for product entity resolution, using curated training data and LLM judges to evaluate matching predictions.</li>
-              <li>Developed MCP tools and skills for agent workflows, integrating the Agent Intelligence Platform with the Operational Graph to support contextual entity hydration.</li>
-              <li>Built model-evaluation dashboards and improved training pipeline observability, reducing operational errors by <strong>96%</strong>.</li>
-              <li>Developed a Claude-powered skill for real-time entity onboarding status and centralized attribute-level sensitivity guardrails for AI search.</li>
+              <li>Built and trained <strong>Laya</strong>, a domain-specific small language model on curated entity-resolution datasets to identify and match product entities.</li>
+              <li>Used OpenAI ChatGPT and Claude Opus 4.8 as <strong>LLM judges</strong> to evaluate matching predictions and compare model behavior; the judges evaluated predictions rather than training Laya.</li>
+              <li>Developed AI entity-resolution pipelines for QuickBooks product entities and model-evaluation dashboards comparing F1 scores across OpenAI Decisions API, Claude Opus, OpenJev, and Laya.</li>
+              <li>Designed and deployed MCP tools and skills connecting Intuit's Agent Intelligence Platform with the Operational Graph to support contextual entity hydration and reduce redundant downstream graph calls.</li>
+              <li>Automated training-pipeline monitoring, failure detection, and alerting; reduced operational errors by <strong>96%</strong> and eliminated silent failures.</li>
+              <li>Diagnosed long-running training failures, including 19-hour hangs caused by blocking native calls, and redesigned asynchronous execution using daemon worker threads for reliable timeout and failure handling.</li>
+              <li>Developed a Claude-powered skill for real-time entity onboarding status and centralized attribute-level sensitivity guardrails to protect PII in AI search.</li>
             </ul>
           </article>
           <article class="job reveal">
@@ -232,7 +168,7 @@
             <div class="job-head"><div><h3>Senior Software Engineer II</h3><div class="company">EBSCO Information Services</div></div><span class="date">SEP 2018 — DEC 2025</span></div>
             <ul>
               <li>Built and operated Spring Boot services on Kubernetes supporting <strong>210M+ requests per month</strong>; applied domain-driven design and service-mesh patterns across 50+ microservices.</li>
-              <li>Improved platform efficiency and performance, reducing AWS costs by <strong>20%</strong>, DynamoDB read latency by <strong>70%</strong>, and P95 response time by <strong>300 ms</strong>.</li>
+              <li>Reduced AWS costs by <strong>20%</strong>, DynamoDB read latency by <strong>70%</strong>, and P95 response time by <strong>300 ms</strong> through platform and data-access optimizations.</li>
               <li>Established observability using New Relic, Grafana, Sumo Logic, and Jaeger; expanded automated testing and CloudWatch canary coverage to <strong>98%</strong>.</li>
               <li>Automated infrastructure delivery with Terraform and Atlantis and supported on-premises to AWS VPC migration.</li>
               <li>Implemented OAuth2-based service access patterns using Google Cloud proxies.</li>
@@ -249,25 +185,38 @@
       </div>
     </section>
 
-    <section id="skills">
+    <section class="projects" id="projects">
       <div class="wrap">
         <div class="section-head reveal">
-          <div><div class="eyebrow">03 / Technical toolkit</div><h2>Tools for the full stack<br>of production AI.</h2></div>
+          <div><div class="eyebrow">02 / Selected work</div><h2>AI engineering highlights</h2></div>
+          <p class="section-note">Model quality, agent context, and production reliability — engineered as systems, not demos.</p>
         </div>
-        <div class="skills-grid">
-          <article class="skill-card reveal"><h3>AI & Model Engineering</h3><p>Small Language Models · LLMs · Fine-tuning · Entity Resolution · LLM-as-a-Judge · Prompt Engineering · Model Evaluation · AI Agents · RAG · Structured Output Validation</p></article>
-          <article class="skill-card reveal"><h3>Languages</h3><p>Python · Java · SQL · JavaScript · TypeScript · C#</p></article>
-          <article class="skill-card reveal"><h3>AI Platforms & Tooling</h3><p>OpenAI · Claude · Codex · MCP · Agent Intelligence Platform · Operational Graph</p></article>
-          <article class="skill-card reveal"><h3>Backend & Architecture</h3><p>Spring Boot · Micronaut · REST APIs · Microservices · Domain-Driven Design · Redis · NoSQL</p></article>
-          <article class="skill-card reveal"><h3>Cloud & Infrastructure</h3><p>AWS · Oracle Cloud Infrastructure · Kubernetes · Docker · Helm · Terraform · Jenkins · CI/CD</p></article>
-          <article class="skill-card reveal"><h3>Quality & Observability</h3><p>JUnit · Mockito · Jest · Gatling · JMX · TDD · New Relic · Grafana · Sumo Logic · Jaeger · CloudWatch · Splunk</p></article>
+        <div class="project-grid">
+          <article class="project reveal"><span class="project-index">01 — SLM ENGINEERING</span><h3>Laya · Entity-resolution SLM</h3><p>Trained a domain-specific SLM on curated entity-resolution examples. Evaluated matching predictions with ChatGPT and Claude Opus 4.8 as LLM judges and compared quality using F1-based evaluation.</p><div class="tags"><span class="tag">SLM training</span><span class="tag">Entity matching</span><span class="tag">LLM-as-a-Judge</span><span class="tag">F1 evaluation</span></div></article>
+          <article class="project reveal"><span class="project-index">02 — AGENT INFRASTRUCTURE</span><h3>AI Agent Hydration Engine</h3><p>Designed MCP tools and skills connecting the Agent Intelligence Platform to the Operational Graph, enabling agent workflows to retrieve relevant entity context with fewer redundant graph calls.</p><div class="tags"><span class="tag">MCP</span><span class="tag">Operational Graph</span><span class="tag">Agent context</span></div></article>
+          <article class="project reveal"><span class="project-index">03 — MODEL OBSERVABILITY</span><h3>Model evaluation dashboard</h3><p>Built dashboards tracking F1 scores across OpenAI Decisions API, Claude Opus, OpenJev, and Laya to compare model quality and inform cost/performance decisions.</p><div class="tags"><span class="tag">Model comparison</span><span class="tag">F1 score</span><span class="tag">Dashboards</span></div></article>
+          <article class="project reveal"><span class="project-index">04 — RELIABLE AI</span><h3>Training pipeline resilience</h3><p>Added monitoring, failure detection, and alerting to prevent silent failures; addressed blocking native calls and long-running jobs with asynchronous timeout and failure handling.</p><div class="tags"><span class="tag">96% fewer operational errors</span><span class="tag">Async execution</span><span class="tag">Alerting</span></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">03 / Technical toolkit</div><h2>Skills</h2></div></div>
+        <div class="skills">
+          <article class="skill reveal"><h3>AI & Model Engineering</h3><p>SLMs · LLMs · Fine-tuning · Entity Resolution · LLM-as-a-Judge · Prompt Engineering · Model Evaluation · AI Agents · RAG · Structured Output Validation</p></article>
+          <article class="skill reveal"><h3>Languages</h3><p>Python · Java · SQL · JavaScript · TypeScript · C#</p></article>
+          <article class="skill reveal"><h3>AI Platforms & Tooling</h3><p>OpenAI · Claude · Codex · MCP · Agent Intelligence Platform · Operational Graph</p></article>
+          <article class="skill reveal"><h3>Backend & Architecture</h3><p>Spring Boot · Micronaut · REST APIs · Microservices · Domain-Driven Design · Redis · NoSQL</p></article>
+          <article class="skill reveal"><h3>Cloud & Infrastructure</h3><p>AWS · Oracle Cloud Infrastructure · Kubernetes · Docker · Helm · Terraform · Jenkins · CI/CD</p></article>
+          <article class="skill reveal"><h3>Quality & Observability</h3><p>JUnit · Mockito · Jest · Gatling · JMX · TDD · New Relic · Grafana · Sumo Logic · Jaeger · CloudWatch · Splunk</p></article>
         </div>
       </div>
     </section>
 
     <section id="education">
       <div class="wrap">
-        <div class="section-head reveal"><div><div class="eyebrow">04 / Education</div><h2>Education.</h2></div></div>
+        <div class="section-head reveal"><div><div class="eyebrow">04 / Education</div><h2>Education</h2></div></div>
         <div class="education">
           <article class="edu reveal"><h3>Master of Science, Computer Science</h3><p>University of Illinois Springfield · 2016–2017</p></article>
           <article class="edu reveal"><h3>Bachelor of Engineering, Information Technology</h3><p>Pune University · 2008–2012</p></article>
@@ -276,22 +225,18 @@
     </section>
 
     <section class="contact" id="contact">
-      <div class="wrap contact-inner">
-        <div>
-          <div class="eyebrow">05 / Get in touch</div>
-          <h2>Building something ambitious with AI?</h2>
-          <p>I'm always interested in conversations about AI infrastructure, applied ML, distributed systems, and engineering challenges at scale.</p>
-          <div class="contact-links">
-            <a class="btn btn-primary" href="mailto:manish4487@gmail.com">manish4487@gmail.com ↗</a>
-            <a class="btn btn-secondary" href="https://www.linkedin.com/in/manish4487/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
-            <a class="btn btn-secondary" href="https://github.com/manish4487" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-          </div>
+      <div class="wrap reveal">
+        <div class="eyebrow">05 / Contact</div><h2>Let's build what comes next.</h2>
+        <p>Interested in AI infrastructure, applied ML, intelligent agents, and distributed systems at scale? Let's connect.</p>
+        <div class="intro-actions">
+          <a class="btn btn-primary" href="mailto:manish4487@gmail.com">manish4487@gmail.com ↗</a>
+          <a class="btn btn-secondary" href="https://www.linkedin.com/in/manish4487/" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+          <a class="btn btn-secondary" href="https://github.com/manish4487" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
         </div>
       </div>
     </section>
   </main>
-
-  <footer><div class="wrap"><span>© <span id="year"></span> MANISH PATIL</span><span>DESIGNED TO BUILD · BUILT TO SCALE</span></div></footer>
+  <footer><div class="wrap"><span>© <span id="year"></span> MANISH PATIL</span><span>DREAM. BUILD. SCALE.</span></div></footer>
   <script>
     document.getElementById("year").textContent = new Date().getFullYear();
     const observer = new IntersectionObserver((entries) => {
@@ -301,8 +246,8 @@
           observer.unobserve(entry.target);
         }
       });
-    }, { threshold: 0.12 });
-    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+    }, {threshold: 0.12});
+    document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
   </script>
 </body>
 </html>
